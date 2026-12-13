@@ -1,6 +1,8 @@
 const fs = require("fs");
 const path = require("path");
 
+const Cart = require("./cart");
+
 const p = path.join(
   path.dirname(process.mainModule.filename),
   "data",
@@ -49,9 +51,11 @@ module.exports = class Product {
 
   static deleteById(id) {
     getProductsFromFile((products) => {
+      const product = products.find((prod) => prod.id === id);
       const upatedProducts = products.filter((prod) => prod.id !== id);
       fs.writeFile(p, JSON.stringify(upatedProducts), (err) => {
         if (!err) {
+          Cart.deleteProduct(id, product.price);
         }
       });
     });
